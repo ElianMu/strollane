@@ -7,7 +7,7 @@
       "runtimeArgs": [
         "PORT=8090",
         "python3",
-        "src/server.py"
+        "server.py"
       ],
       "port": 8090
     }
