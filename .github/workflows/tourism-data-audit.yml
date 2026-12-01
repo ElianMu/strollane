@@ -9,6 +9,9 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -27,11 +30,11 @@ jobs:
         with:
           name: reviewed-before-publication-tourism-snapshot
           path: |
-            data/inspections/dohmh.json.gz
-            data/places/citywide.json
-            data/places/category_catalog.json
-            data/registry.json
-            data/audit.json
-            DATA_AUDIT_REPORT.md
+            src/data/inspections/dohmh.json.gz
+            src/data/places/citywide.json
+            src/data/places/category_catalog.json
+            src/data/registry.json
+            src/data/audit.json
+            src/docs/urban-data/DATA_AUDIT_REPORT.md
           retention-days: 14
 # Produces a reviewable artifact only. No automatic production overwrite or credentials.

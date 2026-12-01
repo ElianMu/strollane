@@ -1,6 +1,15 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {"name": "streetwise", "runtimeExecutable": "env", "runtimeArgs": ["PORT=8090", "python3", "server.py"], "port": 8090}
+    {
+      "name": "streetwise",
+      "runtimeExecutable": "env",
+      "runtimeArgs": [
+        "PORT=8090",
+        "python3",
+        "src/server.py"
+      ],
+      "port": 8090
+    }
   ]
 }

@@ -20,24 +20,27 @@ jobs:
   fetch:
     runs-on: ubuntu-latest
     timeout-minutes: 50
+    defaults:
+      run:
+        working-directory: src
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            data/places/photos.json
-            scripts/fetch_photo_thumbs.py
+            src/data/places/photos.json
+            src/scripts/fetch_photo_thumbs.py
           sparse-checkout-cone-mode: false
       - uses: actions/cache/restore@v4
         with:
           path: .thumb-cache
-          key: thumbs-${{ hashFiles('data/places/photos.json') }}-none
+          key: thumbs-${{ hashFiles('src/data/places/photos.json') }}-none
           restore-keys: |
-            thumbs-${{ hashFiles('data/places/photos.json') }}-
+            thumbs-${{ hashFiles('src/data/places/photos.json') }}-
             thumbs-
       - name: Download the photos the cache lacks
-        run: python3 scripts/fetch_photo_thumbs.py --out .thumb-cache --budget 2400 --workers 2
+        run: python3 scripts/fetch_photo_thumbs.py --out ../.thumb-cache --budget 2400 --workers 2
       - uses: actions/cache/save@v4
         if: always()
         with:
           path: .thumb-cache
-          key: thumbs-${{ hashFiles('data/places/photos.json') }}-${{ github.run_id }}
+          key: thumbs-${{ hashFiles('src/data/places/photos.json') }}-${{ github.run_id }}

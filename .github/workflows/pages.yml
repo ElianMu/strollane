@@ -2,8 +2,9 @@
 #
 # The repository also holds the API server's data (routing network, crime and tree databases, area work files), which
 # GitHub Pages never needs. With all of Queens the whole tree is over Pages' 1 GB site limit, so this workflow copies the
-# repository into _site without those folders and deploys that. Pages must be set to "Source: GitHub Actions"
-# (Settings → Pages). The API server on Render still deploys from the full repository.
+# app (src/) into _site without those folders and deploys that, plus the course project page (built from the
+# a–l section folders at the repository root into _site/project/). Pages must be set to "Source: GitHub Actions"
+# (Settings → Pages). The API server on Render deploys from src/ (Render → Settings → Root Directory: src).
 name: Deploy website (GitHub Pages)
 
 on:
@@ -31,6 +32,9 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: src
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,29 +66,33 @@ jobs:
       - name: Copy the web files into _site
         run: |
           mkdir _site
-          tar --exclude=./.git --exclude=./.github --exclude=./_site \
+          tar -C src \
               --exclude=./data/urban --exclude=./data/cache --exclude=./data/dimensions/work --exclude=./data/pedestrian \
               --exclude=./tests --exclude=./scripts --exclude=./routing --exclude='*.py' \
               -cf - . | tar -xf - -C _site
           mkdir -p _site/data/pedestrian
-          cp data/pedestrian/score-indicators.json _site/data/pedestrian/
+          cp src/data/pedestrian/score-indicators.json _site/data/pedestrian/
           touch _site/.nojekyll
           # ?v= on every local script and stylesheet, and the service worker's cache name, from the files' contents
-          python3 scripts/stamp_assets.py _site
+          python3 src/scripts/stamp_assets.py _site
+      - name: Build the course project page into _site/project
+        run: |
+          python3 -m pip install markdown==3.8
+          python3 src/scripts/build_project_page.py --site _site
       # Copies of the place photos, served with the site: straight from Wikimedia some of them came back as broken
       # images on iPhones. place-photos.yml downloads them, a little each day, into an Actions cache; this deploy
       # copies what the cache holds (after a 2-minute top-up). Photos not in it yet load from Wikimedia, as before.
       - uses: actions/cache/restore@v4
         with:
           path: .thumb-cache
-          key: thumbs-${{ hashFiles('data/places/photos.json') }}-deploy
+          key: thumbs-${{ hashFiles('src/data/places/photos.json') }}-deploy
           restore-keys: |
-            thumbs-${{ hashFiles('data/places/photos.json') }}-
+            thumbs-${{ hashFiles('src/data/places/photos.json') }}-
             thumbs-
       - name: Copy the place photos into _site
         continue-on-error: true
         timeout-minutes: 6
-        run: python3 scripts/fetch_photo_thumbs.py --cache .thumb-cache --out _site/data/places/thumbs --budget 120 --workers 2
+        run: python3 src/scripts/fetch_photo_thumbs.py --cache .thumb-cache --out _site/data/places/thumbs --budget 120 --workers 2
       - name: Check the site size
         run: |
           du -sh _site _site/data/places/thumbs 2>/dev/null || true
