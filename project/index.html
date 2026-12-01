@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STROLLANE · NYC — project</title>
+<meta name="description" content="Can a city's public records tell us how a street feels to walk, and can a route planner be honest about what they can't?">
+<meta property="og:image" content="img/cover.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #1e1e1e; --ink2: #4a4a4a; --muted: #8a8a8a; --line: #e6e6e6; --hi: #c8e64a; --hi-ink: #5e7810; --bg: #fff; --soft: #f6f6f3; }
+@media (prefers-color-scheme: dark) { :root { --ink: #ececec; --ink2: #c4c4c4; --muted: #8f8f8f; --line: #333; --bg: #141414; --soft: #1d1d1d; --hi-ink: #c8e64a; } img { background: #fff; } }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Inter, -apple-system, Helvetica, Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+main { max-width: 880px; margin: 0 auto; padding: 40px 20px 96px; }
+h1 { font-size: clamp(34px, 6vw, 52px); line-height: 1.05; letter-spacing: -.03em; margin: 0 0 24px; }
+h2 { font-size: 26px; letter-spacing: -.015em; margin: 64px 0 14px; line-height: 1.2; }
+h3 { font-size: 19px; margin: 36px 0 8px; }
+p, li { color: var(--ink2); }
+strong { color: var(--ink); }
+a { color: var(--ink); text-decoration-color: var(--hi); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+img { max-width: 100%; height: auto; display: block; border-radius: 10px; margin: 18px 0; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0 0; }
+blockquote { margin: 18px 0; padding: 10px 16px; background: var(--soft); border-left: 4px solid var(--hi); border-radius: 6px; }
+blockquote p { margin: 0; font-size: 15px; }
+h2 + p strong:only-child { font-size: 22px; line-height: 1.35; color: var(--ink); }
+.table { overflow-x: auto; margin: 16px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; }
+th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+td { color: var(--ink2); }
+code { font-size: .88em; background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+ol li, ul li { margin: 4px 0; }
+</style>
+</head>
+<body>
+<main>
+<h1>STROLLANE · NYC</h1>
+<p><img alt="STROLLANE · NYC — find your kind of walk" src="img/cover.jpg" /></p>
+<p><strong>Elian Mu</strong> · ARCHA4145 Computational Design Practices Colloquium 2 · Columbia GSAPP · Fall 2026</p>
+<p><strong>Try it:</strong> <a href="https://elianmu.github.io/strollane/">elianmu.github.io/strollane</a> (phone browser, no install) · <strong>Code:</strong> <a href="https://github.com/ElianMu/strollane">github.com/ElianMu/strollane</a> · <strong>Demo video:</strong> <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4">16:9</a> / <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-vertical.mp4">vertical</a> · <strong>Poster:</strong> <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE_poster_24x36.pdf">PDF, 24 × 36 in</a></p>
+<blockquote>
+<p>The route server runs on a free host that sleeps when idle. The first request after a pause can take up to a minute; the app says so while it waits.</p>
+</blockquote>
+<hr />
+<h2>a. Project Brief</h2>
+<p><strong>Can a city's public records tell us how a street feels to walk, and can a route planner be honest about what they can't?</strong></p>
+<hr />
+<h2>b. Project Description</h2>
+<p>Navigation apps ask one question about a walk: how fast? In New York, walking is also how people get to know a neighbourhood, unwind after work, or show a visitor the city, and the fastest route serves none of those purposes. STROLLANE · NYC is a pedestrian route planner that asks what <em>kind</em> of walk you want. A walker taps one of three entries (Tourist, Curious Local, Leisure Walker), picks from twelve experience dimensions, or types a sentence such as <em>"a quiet, green walk after work"</em>. The app then routes them over the real walking network of Manhattan, Brooklyn and Queens and shows, for every route, which public records each score is built from.</p>
+<p><strong>Why it matters.</strong> Much of what makes a street pleasant is already recorded somewhere: street trees, 311 noise complaints, landmark lots, benches, curb ramps, pedestrian crashes. These records are rarely connected to the moment someone decides which way to walk. STROLLANE connects them, and it also shows the limits of that connection. Every score is a rank of proxies, not a measurement of experience: a 311 complaint shows that someone called, not how loud a street is. The project treats that gap as part of the design problem instead of hiding it.</p>
+<p><strong>New practices for the built environment.</strong> For walkers, the qualities of streets become something to choose between, so the walk itself becomes the purpose rather than a cost. For planners and designers, the Explore map shows the same twelve dimensions on every street segment, so one can see where a neighbourhood is green but hard to cross, or full of landmarks with nowhere to sit. Each route also records what was asked for and what the network could offer; that gap points to streets that fall short of the walks people want.</p>
+<p><strong>Scales and dimensions.</strong> The project works at four scales at once: the <strong>street segment</strong> (about 77,000 scored segments), the <strong>route</strong> (a length-weighted path across hundreds of segments), the <strong>neighbourhood</strong> (loops for walkers exploring an area they don't know) and the <strong>city</strong> (one shared percentile scale, so a score of 80 means the same in Midtown and in Flushing). It also works in time: the day's heat changes routes, and evening walks can draw on evening reports.</p>
+<hr />
+<h2>c. Computational Methods</h2>
+<p>The core method is <strong>multi-objective shortest-path search on a scored pedestrian graph</strong>. The walking network comes from OpenStreetMap (785,328 directed edges across three boroughs). Twenty indicators from NYC Open Data are computed on the city's LION street centerlines and turned into 0–100 percentile ranks, then grouped into twelve dimensions. A matching step carries the scores from LION streets onto OSM walking edges; crossings, park paths and bridges, which have no LION segment, are measured directly with the same indicator code. An <strong>A*</strong> search then minimises a cost that mixes distance with whichever dimensions the walker chose, plus heat on hot days, within a hard limit on walking time.</p>
+<p>What this makes possible: routes are <em>searched</em> rather than <em>re-ranked</em>. Most apps pick between a few fixed alternatives; here, a walker's priorities change the cost of every edge in the city, so a quiet route can exist that no fixed alternative would have found.</p>
+<p>A <strong>schema-constrained language model</strong> turns a sentence into structured preferences. The schema has an explicit <code>unsupported</code> field, so when someone asks for something no dataset measures (smells, lighting, live crowds), the model names it instead of quietly mapping it onto the nearest dimension. A <strong>route benchmark</strong> (19 trips × 12 dimensions on the real engine) checks whether choosing a priority actually moves the route's score; it never assumes the preference route is better.</p>
+<hr />
+<h2>d. Design Methods</h2>
+<p><strong>Problem Solving, with a Critical layer.</strong></p>
+<p>STROLLANE is first a <strong>problem-solving</strong> project. It names a concrete gap (walking directions are optimised only for speed), builds a working tool people can use on the street, and measures whether the tool does what it claims: a mean gain of <strong>+6.8 points</strong> on the requested dimension for a <strong>3.6 %</strong> mean detour over 228 benchmark runs in Manhattan.</p>
+<p>It is also <strong>critical</strong> about its own data. Quantifying urban experience runs straight into the politics of measurement. <em>Access &amp; Safety</em> uses NYPD complaint reports, which record where policing and reporting happen as much as where harm happens. <em>Quiet</em> uses 311 calls, which depend on who feels entitled to call the city. Instead of hiding these proxies behind one "pleasantness" number, the interface surfaces them: <em>Why this route?</em> names every indicator, its source and its time window; missing data stays visibly N/A and is never filled with zero; and the system declines requests it cannot measure.</p>
+<p>The practice this enables is a <strong>legible, contestable recommendation</strong>. A walker, a planner or a community board can see exactly what a route rests on, and disagree with it. That is the opposite of the black-box "best route" in commercial navigation, and it turns a consumer tool into an instrument for discussing what the city's data does and does not know about its streets.</p>
+<hr />
+<h2>e. System Diagram</h2>
+<p><img alt="System diagram: data → scoring → routing engine → what the walker sees, with a feedback loop" src="img/system.png" /></p>
+<p>Three kinds of input (city data, live weather, the walker's own words) become three things the engine can use (12 street scores, heat × shade, priorities). The routing engine combines them; the walker sees route options, navigation and an explanation. The 12 street scores also feed the Explore map directly. Walker ratings close the loop next semester.</p>
+<hr />
+<h2>f. Precedents</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Precedent</th>
+<th>Connection</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Happy Maps</strong> (Quercia, Schifanella &amp; Aiello, 2014)</td>
+<td>The closest research ancestor: routes that are beautiful, quiet or happy rather than short, compared with the shortest path.</td>
+<td>Its scores come from 3,300+ people voting on street photos; STROLLANE's come from public records, so they cover every street but are proxies. Happy Maps tested its routes with 30 + 54 participants. STROLLANE has not yet, and that is its main gap.</td>
+</tr>
+<tr>
+<td><strong>Green Paths</strong> (Digital Geography Lab, University of Helsinki)</td>
+<td>Open-source exposure-aware routing (quieter, cleaner air, greener), always shown against the shortest route. The model for showing what a route exposes you to, not just its length.</td>
+<td>Uses real-time air quality and modelled noise; STROLLANE's street scores are a static snapshot, with weather as its only live input. Green Paths optimises three factors; STROLLANE lets the walker combine twelve.</td>
+</tr>
+<tr>
+<td><strong>Go Jauntly — Green Routes</strong> (UK)</td>
+<td>A consumer app that makes "greener, quieter" a routing option, showing the idea can reach real users.</td>
+<td>Single-purpose and UK-only, with inputs that are not published. STROLLANE shows the indicators behind every score.</td>
+</tr>
+<tr>
+<td><strong>Citymapper — "Main Roads"</strong></td>
+<td>The only experience-like walking option I found for New York, offered as a proxy for well-lit streets.</td>
+<td>One fixed switch with no explanation, and it steers <em>away</em> from parks and waterfronts, which STROLLANE's Nature and Scenic dimensions steer <em>toward</em>.</td>
+</tr>
+<tr>
+<td><strong>Footways</strong> (London)</td>
+<td>A hand-drawn network of quiet, interesting streets: a curated version of the same idea.</td>
+<td>Chosen by people who walked the city, not computed. Editorial judgement versus coverage of every street; the two could be combined.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Full comparison with sources: <a href="https://github.com/ElianMu/strollane/blob/main/BENCHMARKING.md"><code>BENCHMARKING.md</code></a>.</p>
+<hr />
+<h2>g. Storyboard</h2>
+<p><strong>Audience:</strong> New Yorkers and visitors who walk for its own sake: three entries on the first screen, for a <strong>Tourist</strong> (historic architecture and landmarks), a <strong>Curious Local</strong> (a neighbourhood they've never explored) and a <strong>Leisure Walker</strong> (quiet and green). The storyboard follows the Leisure Walker.</p>
+<p><img alt="Storyboard: Choose, Set, Plan, Compare, Explain, Walk, Reflect" src="img/storyboard.jpg" /></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Step</th>
+<th>What happens</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Choose</strong></td>
+<td>Tap <em>Leisure Walker</em>; the request fills itself in: a quiet, green walk favouring Quiet &amp; Relax and Nature. One more tap plans a loop from where you stand.</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Set</strong></td>
+<td>Or give a start and an end: Columbus Park to Tompkins Square Park.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Plan</strong></td>
+<td>A* searches the whole network, weighting quiet, tree-lined streets and park paths.</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Compare</strong></td>
+<td>Three real walks, set against the fastest.</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Explain</strong></td>
+<td><em>Why this route?</em> names each score's indicators and sources.</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Walk</strong></td>
+<td>Turn by turn, with voice; a 3D preview and an AR mode as prototypes.</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>Reflect</strong></td>
+<td>"Did it match what you asked for?" Rate it, and read what other walkers said.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2>h. Proof of Concept</h2>
+<p>The prototype is a <strong>working, deployed web app</strong>, not a mock-up: <a href="https://elianmu.github.io/strollane/">elianmu.github.io/strollane</a>. The 75-second demo video (<a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4">16:9</a> · <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-vertical.mp4">vertical</a>) is recorded from the live site.</p>
+<h3>One walk, start to finish</h3>
+<p><img alt="Columbus Park to Tompkins Square Park: the greenest walk against the fastest" src="img/route.jpg" /></p>
+<p><em>"A quiet, green walk from Columbus Park to Tompkins Square Park."</em> The greenest walk goes through Sara D. Roosevelt Park: <strong>Nature 64 vs 46</strong> and <strong>Quiet 23 vs 15</strong> against the fastest walk, for <strong>93 m (3.6 %) more</strong> distance (2.69 km vs 2.59 km).</p>
+<h3>Twelve ways to read a street</h3>
+<p><img alt="Explore map: Overall and the 12 dimensions on every street segment" src="img/maps.jpg" /></p>
+<p>Explore colours every street segment by the Overall score or by any of the 12 dimensions. Tapping a street opens its raw indicator values, how each is measured and the source. Example: Bleecker Street (segment MN-1072) scores Nature 96, from 275 recorded street trees per kilometre.</p>
+<h3>Does a priority change the walk?</h3>
+<p><img alt="Route benchmark: mean gain on the chosen dimension and mean detour, by dimension" src="img/benchmark.png" /></p>
+<p>19 fixed Manhattan trips × 12 single-dimension priorities, run on the real engine (<a href="https://github.com/ElianMu/strollane/blob/main/benchmarks/ROUTE_BENCHMARK.md"><code>ROUTE_BENCHMARK.md</code></a>). Across all 228 runs the preference route gains <strong>+6.8 points</strong> on the chosen dimension for a <strong>3.6 %</strong> mean detour. A second set of 19 trips in Brooklyn, Queens and across the East River (<a href="https://github.com/ElianMu/strollane/blob/main/benchmarks/ROUTE_BENCHMARK_AREAS.md"><code>ROUTE_BENCHMARK_AREAS.md</code></a>): <strong>+7.2 points for 4.3 %</strong> over 228 runs. No preference route scored below the shortest route on the requested dimension. These are the engine's own scores: a gain shows the router moved its metric, not that a walker notices it.</p>
+<h3>What else is built and tested</h3>
+<ul>
+<li>Walking network joined across Manhattan, Brooklyn and all of Queens, including the Brooklyn, Manhattan, Williamsburg, Queensboro and Pulaski Bridges.</li>
+<li>Plain-language requests, multi-stop city walks with opening hours, heat-aware "cooler" routes, a Chinese interface.</li>
+<li>Live GPS navigation: a 13-state map-matching state machine, tested on 14 replayable GPS scenarios.</li>
+<li>Test suites (Python unit tests, GIS reference tests, Node/jsdom tests) gate every deploy.</li>
+</ul>
+<h3>What I learned</h3>
+<ol>
+<li><strong>It pays off on longer walks.</strong> Under 1.5 km, half of the runs (36/72) returned the shortest route and the mean gain was +3.5. Over 3 km it was +9.6. So the tool targets leisure walks of 20 minutes or more, not errands.</li>
+<li><strong>Some dimensions belong to streets, some to places.</strong> Nature and Quiet move routes a lot; Scenic (+1.6) and Urban Vibrancy (+2.6) barely do, because viewpoints and busy places are points, not street qualities. For those, a walk should be built around <em>stops</em>, which is what the Tourist entry does.</li>
+<li><strong>A proxy can fail its test.</strong> Urban Vibrancy was checked against DOT pedestrian counts at 36 Manhattan locations: rank correlation <strong>−0.022</strong>. It does not predict how busy a street is. The result is published next to the dimension rather than removed.</li>
+<li><strong>Honesty is a feature.</strong> Showing N/A instead of zero and saying "we can't measure that" is what most clearly separates STROLLANE from commercial apps.</li>
+</ol>
+<hr />
+<h2>i. Data</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Dataset</th>
+<th>Publisher</th>
+<th>Used for</th>
+<th>Records (Manhattan)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LION Street Centerline</td>
+<td>NYC Planning</td>
+<td>street segments (the spatial unit)</td>
+<td>10,533 segments</td>
+</tr>
+<tr>
+<td>Walk network (OSMnx)</td>
+<td>OpenStreetMap</td>
+<td>routing graph</td>
+<td>122,092 edges (785,328 across 3 boroughs)</td>
+</tr>
+<tr>
+<td>Forestry Tree Points</td>
+<td>NYC Parks</td>
+<td>Nature</td>
+<td>174,207 trees</td>
+</tr>
+<tr>
+<td>Parks Properties</td>
+<td>NYC Parks</td>
+<td>Nature</td>
+<td>396</td>
+</tr>
+<tr>
+<td>Individual Landmark Lots</td>
+<td>Landmarks Preservation Commission</td>
+<td>Architecture</td>
+<td>995</td>
+</tr>
+<tr>
+<td>Points of interest</td>
+<td>OpenStreetMap</td>
+<td>Culture, Food &amp; Retail, Vibrancy, Scenic</td>
+<td>76,712</td>
+</tr>
+<tr>
+<td>311 noise complaints (12 months)</td>
+<td>NYC 311</td>
+<td>Quiet &amp; Relax</td>
+<td>177,034</td>
+</tr>
+<tr>
+<td>Sidewalks, seating, curb ramps</td>
+<td>NYC DOT</td>
+<td>Spatial Comfort, Walkability</td>
+<td>9,730 / 1,194 / 23,668</td>
+</tr>
+<tr>
+<td>Motor-vehicle collisions with pedestrians</td>
+<td>NYPD</td>
+<td>Access &amp; Safety</td>
+<td>4,204</td>
+</tr>
+<tr>
+<td>Complaint reports (felony + misdemeanour)</td>
+<td>NYPD</td>
+<td>Access &amp; Safety</td>
+<td>171,188</td>
+</tr>
+<tr>
+<td>Waterfront access + hydrography</td>
+<td>NYC Planning</td>
+<td>Scenic &amp; Visual</td>
+<td>128 polygons</td>
+</tr>
+<tr>
+<td>Subway entrances</td>
+<td>MTA</td>
+<td>Transit Connectivity</td>
+<td>840</td>
+</tr>
+<tr>
+<td>Bi-annual pedestrian counts</td>
+<td>NYC DOT</td>
+<td><strong>validation only</strong></td>
+<td>36 locations</td>
+</tr>
+<tr>
+<td>Weather forecast and alerts</td>
+<td>Open-Meteo, NWS</td>
+<td>heat-aware routing</td>
+<td>live</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sample: one scored street segment</strong> (<code>data/dimensions/manhattan/segments.geojson</code>)</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Length</th>
+<th>Arch.</th>
+<th>Nature</th>
+<th>Culture</th>
+<th>Quiet</th>
+<th>Comfort</th>
+<th>Vibrancy</th>
+<th>Food</th>
+<th>Scenic</th>
+<th>Walk.</th>
+<th>Safety</th>
+<th>Env.</th>
+<th>Transit</th>
+<th>Overall</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MN-1072 · Bleecker St</td>
+<td>74 m</td>
+<td>79.5</td>
+<td>95.7</td>
+<td>71.7</td>
+<td>44.2</td>
+<td>45.9</td>
+<td>94.4</td>
+<td>84.4</td>
+<td>85.4</td>
+<td>87.2</td>
+<td>25.6</td>
+<td>32.8</td>
+<td>78.8</td>
+<td>68.8</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each value is a percentile rank (0–100) among street segments.</p>
+<p><strong>Still needed:</strong> a tree-canopy / land-cover raster (canopy cover is specified but shows N/A until acquired), street lighting (one of the most common requests the system has to decline), sidewalk width and obstructions, and <strong>walker feedback</strong>, the only data that can validate the scores.</p>
+<p><strong>Provenance and politics.</strong> Every source is public, free and documented with its retrieval date. Public is not the same as neutral:</p>
+<ul>
+<li><strong>NYPD complaint reports</strong> record where crime is <em>reported and policed</em>, not where people are at risk. Routing away from them can repeat over-policing patterns and steer walkers away from lower-income neighbourhoods. The app labels the indicator as a report proxy, not a measure of personal safety.</li>
+<li><strong>311 complaints</strong> reflect who calls the city; calling habits differ between neighbourhoods and change as they gentrify. "Quiet" partly measures civic habits, not sound.</li>
+<li><strong>Street-tree records</strong> are points, not shade.</li>
+<li><strong>OpenStreetMap</strong> is more complete where volunteer mappers live and work.</li>
+</ul>
+<p>Methodology and limits for every dimension: <a href="https://github.com/ElianMu/strollane/blob/main/METHODOLOGY.md"><code>METHODOLOGY.md</code></a>.</p>
+<hr />
+<h2>j. Materials / Sensors</h2>
+<p>The project starts from data, so it needs no custom hardware. On the walker's side it uses the <strong>phone's own sensors</strong> through the browser: <strong>GPS</strong> for position and off-route detection, the <strong>compass</strong> for the heading cone, the <strong>camera</strong> for the AR arrows, the <strong>microphone</strong> for spoken requests (Web Speech API), and the <strong>Wake Lock API</strong> to keep the screen on while walking. Next semester the walker becomes the sensor: post-walk ratings and street reports.</p>
+<hr />
+<h2>k. Research / Bibliography</h2>
+<ol>
+<li><strong>Quercia, D., Schifanella, R., &amp; Aiello, L. M. (2014).</strong> "The Shortest Path to Happiness: Recommending Beautiful, Quiet, and Happy Routes in the City." <em>Proceedings of the 25th ACM Conference on Hypertext and Social Media.</em>
+   Builds a crowdsourced perception graph of London and recommends routes that are slightly longer but judged more pleasant. STROLLANE's most direct precedent, and the model for its validation study.</li>
+<li><strong>Ewing, R., &amp; Handy, S. (2009).</strong> "Measuring the Unmeasurable: Urban Design Qualities Related to Walkability." <em>Journal of Urban Design</em>, 14(1), 65–84.
+   Turns perceptual qualities (imageability, enclosure, human scale, transparency, complexity) into measurable street features. It shows both what an indicator approach makes possible and what public datasets cannot capture.</li>
+<li><strong>Salesses, P., Schechtner, K., &amp; Hidalgo, C. A. (2013).</strong> "The Collaborative Image of the City: Mapping the Inequality of Urban Perception." <em>PLoS ONE</em>, 8(7).
+   Maps perceived safety from crowdsourced comparisons of street images and shows that perception data carries inequality, which matters for the Access &amp; Safety dimension.</li>
+<li><strong>Gehl, J. (2010).</strong> <em>Cities for People.</em> Island Press.
+   Argues for designing streets at walking speed and human scale; much of the reasoning behind Spatial Comfort, Quiet and Vibrancy.</li>
+<li><strong>Lynch, K. (1960).</strong> <em>The Image of the City.</em> MIT Press.
+   How people build mental maps from paths, edges, districts, nodes and landmarks; the basis for the Curious Local entry.</li>
+<li><strong>Jacobs, J. (1961).</strong> <em>The Death and Life of Great American Cities.</em> Random House.
+   Mixed uses and "eyes on the street" are behind Urban Vibrancy and Food &amp; Retail; her warning against top-down planning is a check on any system that scores streets from above.</li>
+<li><strong>D'Ignazio, C., &amp; Klein, L. F. (2020).</strong> <em>Data Feminism.</em> MIT Press.
+   Asks who collects data, about whom and for whom; it frames this project's provenance and politics, especially the use of police and 311 records.</li>
+<li><strong>Debord, G. (1956).</strong> "Theory of the Dérive." <em>Les Lèvres nues</em>, 9.
+   Drifting through a city by following its atmospheres instead of a destination: the speculative counterpoint to STROLLANE, and a reminder of what no route planner can plan.</li>
+</ol>
+<hr />
+<h2>l. Final Review Materials</h2>
+<ul>
+<li><strong>Presentation:</strong> live demo on <a href="https://elianmu.github.io/strollane/">elianmu.github.io/strollane</a> and the demo video (<a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4">16:9</a> · <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-vertical.mp4">vertical</a>)</li>
+<li><strong>Poster:</strong> <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE_poster_24x36.pdf">24 × 36 in PDF, print</a> · <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE_poster_24x36_small.pdf">smaller PDF, screen</a></li>
+<li><strong>Handouts for reviewers:</strong>
+  <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/1_Data_Source_and_Methodology_Handbook.pdf">1 · Data Source &amp; Methodology Handbook</a> ·
+  <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/2_Route_Comparison_Case_Studies.pdf">2 · Route Comparison Case Studies</a> ·
+  <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/3_Benchmark_and_Validation_Report.pdf">3 · Benchmark &amp; Validation Report</a> ·
+  <a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/4_Research_Questions_and_Future_Directions.pdf">4 · Research Questions &amp; Future Directions</a></li>
+</ul>
+<p><a href="https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE_poster_24x36_small.pdf"><img alt="Poster" src="img/poster.jpg" /></a></p>
+<hr />
+<h2>Next Steps: Colloquium 3</h2>
+<ol>
+<li><strong>Test it with walkers.</strong> Run the study already written in <a href="https://github.com/ElianMu/strollane/blob/main/RESEARCH_PROTOCOL.md"><code>RESEARCH_PROTOCOL.md</code></a>: participants from each of the three user types walk the recommended route and the shortest one without being told which is which. The central question: <em>does the score difference match what people notice?</em></li>
+<li><strong>Turn on the feedback loop</strong> so post-walk ratings and street reports are stored, and use them to recalibrate the dimensions the evidence shows are weak.</li>
+<li><strong>Fill the biggest data gaps:</strong> tree canopy, street lighting, sidewalk width.</li>
+<li><strong>Fewer dimensions.</strong> Every precedent that reached real users offers one to three choices; the study should show which of the twelve people actually use.</li>
+<li><strong>Extend to the Bronx and Staten Island</strong>, within the memory limits of the free server.</li>
+</ol>
+<p><strong>Open questions.</strong> Can a percentile rank of public records ever stand in for experience, or only start a conversation about it? How should a tool use police data without repeating its biases? Should the output be a route at all, or a map that walkers read for themselves?</p>
+</main>
+</body>
+</html>

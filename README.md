@@ -1,5 +1,7 @@
 # STROLLANE · NYC — Pedestrian Routing Engine
 
+> **Course project page — ARCHA4145 Colloquium 2 (Review 3: Propose):** [`project/`](project/README.md) · [web version](https://elianmu.github.io/strollane/project/) · demo video, poster and reviewer handouts in the [`colloquium-2` release](https://github.com/ElianMu/strollane/releases/tag/colloquium-2).
+
 本版本在原有界面上加入真实的步行路线引擎：路线在 OpenStreetMap 步行路网上计算，12 个体验维度评分与 Explore Urban Data 共用同一套定义和版本。架构见 `ARCHITECTURE.md`，接口和数据契约见 `API.md`。
 
 Routes are computed by `routing/engine.py` on the Manhattan OSM pedestrian graph and scored with the same 12 experience scores Explore shows, transferred to OSM edges through a LION–OSM match table. Scores are relative ranks within Manhattan, not calibrated measurements.
