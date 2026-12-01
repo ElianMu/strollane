@@ -9,6 +9,9 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: src
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,14 +38,14 @@ jobs:
         with:
           name: urban-snapshot-review-before-release
           path: |
-            data/urban/
-            data/pedestrian/waterfront-features.json.gz
-            data/pedestrian/segment-evidence.json.gz
-            data/layers/catalog.json
-            data/registry.json
-            data/audit.json
-            URBAN_DATA_INVENTORY.csv
-            URBAN_DATA_EXPANSION_REPORT.md
-            DATA_AUDIT_REPORT.md
+            src/data/urban/
+            src/data/pedestrian/waterfront-features.json.gz
+            src/data/pedestrian/segment-evidence.json.gz
+            src/data/layers/catalog.json
+            src/data/registry.json
+            src/data/audit.json
+            src/docs/urban-data/URBAN_DATA_INVENTORY.csv
+            src/docs/urban-data/URBAN_DATA_EXPANSION_REPORT.md
+            src/docs/urban-data/DATA_AUDIT_REPORT.md
           retention-days: 1
 # Validated review artifact only: no auto-commit, production overwrite or credentials.
