@@ -92,7 +92,7 @@ Full comparison with sources: [`BENCHMARKING.md`](../BENCHMARKING.md).
 
 ## h. Proof of Concept
 
-The prototype is a **working, deployed web app**, not a mock-up: [elianmu.github.io/strollane](https://elianmu.github.io/strollane/). The 75-second demo video ([16:9](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4) · [vertical](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-vertical.mp4)) is recorded from the live site.
+The prototype is a **working, deployed web app**, not a mock-up: [elianmu.github.io/strollane](https://elianmu.github.io/strollane/). The 68-second demo video ([16:9](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4) · [vertical](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-vertical.mp4)) is recorded from the live site.
 
 ### One walk, start to finish
 
