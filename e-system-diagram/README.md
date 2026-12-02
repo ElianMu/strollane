@@ -1,6 +1,6 @@
 # e. System Diagram
 
-![System diagram: street layer (network → segments → city data → 12 dimensions) → routing engine → what the walker sees, with a feedback loop](system.png)
+![System diagram, input → process → output: built once (street network and city data → segments → 12 dimensions → Explore map) and each walk (request and weather → routing engine → three walks and navigation), with walker reports feeding back](system.png)
 
 **The street layer is built once, from open data.** The street network (NYC LION centerlines, with OpenStreetMap walking paths for routing) is split into about 77,000 street segments. Twenty indicators from city data (street trees, parks, landmarks, 311 noise, collisions, points of interest, subway entrances…) are measured on every segment and ranked 0–100, then grouped into the 12 dimensions walkers care about. A matching step puts those 12 scores back onto the 785k walking edges, so every street the router can use carries them. The Explore map shows them directly.
 
