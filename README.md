@@ -4,7 +4,7 @@
 
 **Elian Mu** · ARCHA4145 Computational Design Practices Colloquium 2 · Columbia GSAPP · Fall 2026
 
-**Try it:** [elianmu.github.io/strollane](https://elianmu.github.io/strollane/) (phone browser, no install) · **Project page:** [elianmu.github.io/strollane/project](https://elianmu.github.io/strollane/project/) · **Demo video:** [16:9](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4) / [vertical](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-vertical.mp4) · **Poster:** [PDF, 24 × 36 in](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE_poster_24x36.pdf)
+**Try it:** [elianmu.github.io/strollane](https://elianmu.github.io/strollane/) (phone browser, no install) · **Project page:** [elianmu.github.io/strollane/project](https://elianmu.github.io/strollane/project/) · **Demo video:** [YouTube](https://youtu.be/lDRej5JwuXg) / [MP4](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE-Demo-16x9.mp4) · **Poster:** [PDF, 24 × 36 in](https://github.com/ElianMu/strollane/releases/download/colloquium-2/STROLLANE_poster_24x36.pdf)
 
 > The route server runs on a free host that sleeps when idle. The first request after a pause can take up to a minute; the app says so while it waits.
 
