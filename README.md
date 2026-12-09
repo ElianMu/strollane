@@ -49,7 +49,7 @@ Each part of the project page is a folder in this repository.
 
 | Folder | Contents |
 |---|---|
-| `a-…` to `l-…` | The project page, one section per folder (with its images; the slide deck is in [`l-final-review-materials/slides/`](l-final-review-materials/slides/)) |
+| `a-…` to `l-…` | The project page, one section per folder (with its images; the slide deck is [`l-final-review-materials/STROLLANE-Final.pptx`](l-final-review-materials/STROLLANE-Final.pptx)) |
 | [`src/`](src/) | The working app: web front end, Python route server, routing engine, data, tests |
 | [`src/docs/`](src/docs/) | Technical documentation: architecture, methodology, data audits, deployment, build reports |
 

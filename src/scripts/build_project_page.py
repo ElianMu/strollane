@@ -96,8 +96,8 @@ def build(site):
     (out / 'slides').mkdir(exist_ok=True)
     (out / 'slides' / 'index.html').write_text(
         '<!doctype html><meta charset="utf-8"><title>STROLLANE · NYC — slides</title>'
-        '<meta http-equiv="refresh" content="0; url=../l-final-review-materials/slides/">'
-        '<a href="../l-final-review-materials/slides/">Slides</a>\n', encoding='utf-8')
+        '<meta http-equiv="refresh" content="0; url=../l-final-review-materials/STROLLANE-Final.pdf">'
+        '<a href="../l-final-review-materials/STROLLANE-Final.pdf">Slides</a>\n', encoding='utf-8')
     body = markdown.markdown(page_markdown(), extensions=['tables', 'sane_lists'])
     body = body.replace('<table>', '<div class="table"><table>').replace('</table>', '</table></div>')
     title = 'STROLLANE · NYC — project'
