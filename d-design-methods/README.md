@@ -8,6 +8,8 @@ It is also **critical** about its own data. Quantifying urban experience runs st
 
 The practice this enables is a **legible, contestable recommendation**. A walker, a planner or a community board can see exactly what a route rests on, and disagree with it. That is the opposite of the black-box "best route" in commercial navigation, and it turns a consumer tool into an instrument for discussing what the city's data does and does not know about its streets.
 
+In the terms of the course's Forms of Practice, the project is **data-intensive** (a dozen public datasets scored onto 77,000 streets), **problem-solving** (a working planner, benchmarked against the shortest route), **critical** (it exposes the proxies its scores rest on) and **user-driven** (the walker's own words or twelve priorities set the weights, and post-walk feedback is meant to correct them).
+
 ---
 
 <!-- nav -->
